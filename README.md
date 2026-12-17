@@ -228,7 +228,7 @@ See [AGENTS.md](./AGENTS.md) for the full agent integration guide with polling s
 ```
 
 - **Command Bus**: [Commander.js](https://github.com/tj/commander.js) with subcommands, required options, and `--json` on every route.
-- **Jules API Client**: Typed fetch wrapper with `X-Goog-Api-Key` auth, flat payload convention, and exponential backoff on 429 rate limits.
+- **Jules API Client**: Typed fetch wrapper with `X-Goog-Api-Key` auth, flat payload convention, and exponential backoff on 429 rate limits — three retries at 1s, 2s and 4s, then a terminal rate-limit error with no further delay.
 - **gh Bridge**: Swappable shell executor (`setExecGh` for testing) that wraps `gh pr list|view|merge|comment` with pre-flight auth checks.
 - **Output Layer**: `printJson` for agents, `printHuman` for humans — zero global state, explicit mode per call.
 

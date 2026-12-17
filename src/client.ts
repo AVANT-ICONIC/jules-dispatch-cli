@@ -22,17 +22,17 @@ export class JulesClient {
   }
 
   private async request<T>(path: string, options: RequestInit = {}): Promise<T> {
-    let lastError: Error | null = null;
-
-    for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    for (let attempt = 0; ; attempt++) {
       const res = await fetch(`${BASE_URL}${path}`, {
         ...options,
         headers: { ...this.headers, ...options.headers },
       });
 
       if (res.status === 429) {
+        if (attempt >= MAX_RETRIES) {
+          throw new Error(`Rate limited (HTTP 429) after ${attempt + 1} attempts.`);
+        }
         const delay = RETRY_DELAY_MS * Math.pow(2, attempt);
-        lastError = new Error(`Rate limited. Retrying in ${delay / 1000}s...`);
         await new Promise(r => setTimeout(r, delay));
         continue;
       }
@@ -53,8 +53,6 @@ export class JulesClient {
 
       return data as T;
     }
-
-    throw lastError ?? new Error('Request failed after retries');
   }
 
   async listSources(pageSize = 100): Promise<ListSourcesResponse> {
