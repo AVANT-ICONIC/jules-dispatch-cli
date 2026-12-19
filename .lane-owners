@@ -1,0 +1,3 @@
+src/commands/prs.ts
+tests/github.test.ts
+docs/command-reference.md
