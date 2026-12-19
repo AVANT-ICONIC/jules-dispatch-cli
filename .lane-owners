@@ -1,0 +1,3 @@
+src/commands/sessions.ts
+tests/client.test.ts
+docs/agent-guide.md
