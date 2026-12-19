@@ -124,4 +124,46 @@ describe('JulesClient', () => {
       `${BASE}/sessions/sess-4/activities?pageSize=5&filter=create_time+%3E+%222026-05-26T00%3A00%3A00Z%22`,
     );
   });
+
+  it('recognizes COMPLETED as a terminal state', async () => {
+    const spy = mockFetch({ id: 'sess-1', name: 'sessions/sess-1', state: 'COMPLETED', title: 'Test', url: 'https://example.com' });
+    const client = new JulesClient('my-key');
+    const session = await client.getSession('sess-1');
+    expect(JulesClient.isTerminalState(session.state)).toBe(true);
+  });
+
+  it('recognizes FAILED as a terminal state', async () => {
+    const spy = mockFetch({ id: 'sess-2', name: 'sessions/sess-2', state: 'FAILED', title: 'Test', url: 'https://example.com' });
+    const client = new JulesClient('my-key');
+    const session = await client.getSession('sess-2');
+    expect(JulesClient.isTerminalState(session.state)).toBe(true);
+  });
+
+  it('recognizes AWAITING_PLAN_APPROVAL as a terminal state', async () => {
+    const spy = mockFetch({ id: 'sess-3', name: 'sessions/sess-3', state: 'AWAITING_PLAN_APPROVAL', title: 'Test', url: 'https://example.com' });
+    const client = new JulesClient('my-key');
+    const session = await client.getSession('sess-3');
+    expect(JulesClient.isTerminalState(session.state)).toBe(true);
+  });
+
+  it('recognizes AWAITING_USER_FEEDBACK as a terminal state', async () => {
+    const spy = mockFetch({ id: 'sess-4', name: 'sessions/sess-4', state: 'AWAITING_USER_FEEDBACK', title: 'Test', url: 'https://example.com' });
+    const client = new JulesClient('my-key');
+    const session = await client.getSession('sess-4');
+    expect(JulesClient.isTerminalState(session.state)).toBe(true);
+  });
+
+  it('recognizes PAUSED as a terminal state', async () => {
+    const spy = mockFetch({ id: 'sess-5', name: 'sessions/sess-5', state: 'PAUSED', title: 'Test', url: 'https://example.com' });
+    const client = new JulesClient('my-key');
+    const session = await client.getSession('sess-5');
+    expect(JulesClient.isTerminalState(session.state)).toBe(true);
+  });
+
+  it('recognizes non-terminal states as not terminal', async () => {
+    const spy = mockFetch({ id: 'sess-6', name: 'sessions/sess-6', state: 'IN_PROGRESS', title: 'Test', url: 'https://example.com' });
+    const client = new JulesClient('my-key');
+    const session = await client.getSession('sess-6');
+    expect(JulesClient.isTerminalState(session.state)).toBe(false);
+  });
 });
