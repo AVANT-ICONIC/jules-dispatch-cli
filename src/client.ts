@@ -129,6 +129,17 @@ export class JulesClient {
     });
   }
 
+  /** Check if a session state is a terminal state that stops the run loop. */
+  static isTerminalState(state: string): boolean {
+    return [
+      'COMPLETED',
+      'FAILED',
+      'AWAITING_PLAN_APPROVAL',
+      'AWAITING_USER_FEEDBACK',
+      'PAUSED',
+    ].includes(state);
+  }
+
   listActivities(
     sessionId: string,
     pageSize = 20,
