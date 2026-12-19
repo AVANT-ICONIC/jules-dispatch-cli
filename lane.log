@@ -1,0 +1,2 @@
+Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable.
+lane-steer-supervisor: lane end under /Users/valunex/Desktop/GitHub/agent-runs/night01/projects/jules-dispatch-cli/gen-jules-dispatch-cli-prs-command-tests: TERM 4, KILL 1 survivor(s)
